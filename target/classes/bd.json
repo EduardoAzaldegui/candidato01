@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1",
+    "nombre": "Proveedor Alpha",
+    "razonSocial": "Alpha S.A.",
+    "direccion": "Calle Falsa 123"
+  },
+  {
+    "id": "2",
+    "nombre": "Proveedor Beta",
+    "razonSocial": "Beta Ltda.",
+    "direccion": "Avenida Siempre Viva 456"
+  }
+]

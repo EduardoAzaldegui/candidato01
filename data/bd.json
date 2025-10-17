@@ -1,0 +1,16 @@
+[ {
+  "id" : "2",
+  "nombre" : "Proveedor Beta",
+  "razonSocial" : "Beta Ltda.",
+  "direccion" : "Avenida Siempre Viva 456"
+}, {
+  "id" : "3",
+  "nombre" : "Proveedor Delta",
+  "razonSocial" : "Delta S.A.C.",
+  "direccion" : "Av. Innovación 789"
+}, {
+  "id" : "4",
+  "nombre" : "Proveedor Beta2",
+  "razonSocial" : "Alpha S.A. - Modificado",
+  "direccion" : "asdasdas"
+} ]

@@ -1,0 +1,201 @@
+{
+	"info": {
+		"_postman_id": "gapsi-ecommerce-proveedores-api",
+		"name": "Gapsi E-Commerce - Proveedores API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"description": "API REST para gestión de proveedores. Incluye:\n- Bienvenida con versión\n- CRUD paginado\n- Validación de nombres únicos\n- Filtros por nombre, razón social y dirección\n- Manejo estandarizado de errores (400, 404, 409)\n\nBackend en Spring Boot con persistencia en bd.json. Compatible con cualquier sistema operativo."
+	},
+	"item": [
+		{
+			"name": "GET Bienvenida",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/proveedores/bienvenida",
+					"host": ["{{base_url}}"],
+					"path": ["api", "proveedores", "bienvenida"]
+				},
+				"description": "Devuelve mensaje de bienvenida y versión de la aplicación."
+			},
+			"response": []
+		},
+		{
+			"name": "GET Listar Proveedores (paginado)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/proveedores?page=0&size=5",
+					"host": ["{{base_url}}"],
+					"path": ["api", "proveedores"],
+					"query": [
+						{ "key": "page", "value": "0" },
+						{ "key": "size", "value": "5" }
+					]
+				},
+				"description": "Lista proveedores con paginación. Parámetros: page (0-based), size."
+			},
+			"response": []
+		},
+		{
+			"name": "GET Listar Proveedores (con filtros)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/proveedores?nombre=delta&direccion=Innovación",
+					"host": ["{{base_url}}"],
+					"path": ["api", "proveedores"],
+					"query": [
+						{ "key": "nombre", "value": "delta" },
+						{ "key": "direccion", "value": "Innovación" }
+					]
+				},
+				"description": "Filtra proveedores por nombre, razonSocial y/o direccion (búsqueda parcial, case-insensitive). Soporta combinación AND. Ej: ?nombre=delta&direccion=Av."
+			},
+			"response": []
+		},
+		{
+			"name": "POST Crear Proveedor",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Proveedor Delta\",\n  \"razonSocial\": \"Delta S.A.C.\",\n  \"direccion\": \"Av. Innovación 789\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/proveedores",
+					"host": ["{{base_url}}"],
+					"path": ["api", "proveedores"]
+				},
+				"description": "Crea un nuevo proveedor. Valida unicidad del nombre. Devuelve 409 si ya existe."
+			},
+			"response": []
+		},
+		{
+			"name": "POST Crear Proveedor - Nombre duplicado",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Proveedor Alpha\",\n  \"razonSocial\": \"Alpha S.A.\",\n  \"direccion\": \"Calle Falsa 123\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/proveedores",
+					"host": ["{{base_url}}"],
+					"path": ["api", "proveedores"]
+				},
+				"description": "Intento de creación con nombre ya existente. Espera respuesta 409 Conflict."
+			},
+			"response": []
+		},
+		{
+			"name": "POST Validar nombre disponible",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Proveedor Único XYZ\",\n  \"id\": null\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/proveedores/validar-nombre",
+					"host": ["{{base_url}}"],
+					"path": ["api", "proveedores", "validar-nombre"]
+				},
+				"description": "Valida si un nombre está disponible para un nuevo registro (id = null)."
+			},
+			"response": []
+		},
+		{
+			"name": "POST Validar nombre - mismo ID",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Proveedor Alpha\",\n  \"id\": \"1\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/proveedores/validar-nombre",
+					"host": ["{{base_url}}"],
+					"path": ["api", "proveedores", "validar-nombre"]
+				},
+				"description": "Valida nombre existente pero con su propio ID (permitido en actualizaciones)."
+			},
+			"response": []
+		},
+		{
+			"name": "PUT Actualizar Proveedor",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Proveedor Alpha Actualizado\",\n  \"razonSocial\": \"Alpha S.A. - Modificado\",\n  \"direccion\": \"Calle Nueva 123\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/proveedores/1",
+					"host": ["{{base_url}}"],
+					"path": ["api", "proveedores", "1"]
+				},
+				"description": "Actualiza proveedor por ID. Valida que el nuevo nombre no exista en otro registro."
+			},
+			"response": []
+		},
+		{
+			"name": "PUT Actualizar - Nombre duplicado",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Proveedor Beta\",\n  \"razonSocial\": \"Beta Ltda. - Modificado\",\n  \"direccion\": \"Av. Cambio 456\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/proveedores/1",
+					"host": ["{{base_url}}"],
+					"path": ["api", "proveedores", "1"]
+				},
+				"description": "Intento de actualización con nombre ya usado por otro proveedor. Espera 409 Conflict."
+			},
+			"response": []
+		},
+		{
+			"name": "DELETE Eliminar Proveedor",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/proveedores/2",
+					"host": ["{{base_url}}"],
+					"path": ["api", "proveedores", "2"]
+				},
+				"description": "Elimina proveedor por ID. Devuelve 204 No Content si éxito, 404 si no existe."
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
