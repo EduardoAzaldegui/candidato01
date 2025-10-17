@@ -1,0 +1,121 @@
+.list-container {
+  padding: 16px 0;
+  max-height: 600px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.list-item {
+  padding: 16px 0;
+}
+
+.list-item-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Add compact list item styles for better space efficiency */
+.list-item-compact {
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.list-item-compact:last-child {
+  border-bottom: none;
+}
+
+.list-item-content-compact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+}
+
+.list-item-info {
+  flex: 1;
+}
+
+.list-item-info-compact {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-item-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a202c;
+}
+
+.list-item-title-compact {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a202c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-item-subtitle {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #4a5568;
+}
+
+.list-item-subtitle-compact {
+  margin: 2px 0 0 0;
+  font-size: 12px;
+  color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-item-address {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #a0aec0;
+}
+
+.list-item-actions {
+  flex-shrink: 0;
+}
+
+.list-loading-more {
+  padding: 12px 0;
+  border-top: 1px solid #f0f0f0;
+}
+
+.pagination-info {
+  text-align: center;
+  color: #a0aec0;
+  font-size: 13px;
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .list-container {
+    max-height: 500px;
+  }
+
+  .list-item-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .list-item-content-compact {
+    gap: 8px;
+  }
+
+  .list-item-title-compact {
+    font-size: 13px;
+  }
+
+  .list-item-subtitle-compact {
+    font-size: 11px;
+  }
+}
